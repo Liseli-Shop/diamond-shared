@@ -39,8 +39,8 @@ input{padding:11px;width:95%;margin:5px 0;border:1px solid #ccc;border-radius:9p
 <div class="top"><div><b>💰 Total Savings</b><h3>K{{ts}}</h3></div><div><b>📋 Total Loans</b><h3>K{{tl}}</h3></div><div><b>❤️ Welfare</b><h3>K{{s.welfare_total}}</h3></div><div><b>👥 Members</b><h3>{{members|length}}</h3></div><div><b>⏳ Pending</b><h3>{{pend|length}}</h3></div></div>
 {% if not logged %}
 <div class="card"><h3>🔐 Login</h3><form method="post" action="/login">
-<input name="u" placeholder="Admin: admin | Member: namakando"><input name="p" type="password" placeholder="Password">
-<button class="blue">Login</button></form><p><b>ADMIN:</b> admin / admin123<br><b>MEMBER:</b> namakando / 1234</p></div>
+<input name="u" placeholder="Username"><input name="p" type="password" placeholder="Password">
+<button class="blue">Login</button></form></div>
 {% else %}
 <div class="card"><a href="/logout"><button class="red">Logout</button></a> <a href="/report"><button class="gray">📤 Share Report</button></a></div>
 {% if is_admin %}
@@ -58,7 +58,7 @@ input{padding:11px;width:95%;margin:5px 0;border:1px solid #ccc;border-radius:9p
 <div class="card"><h3>⏳ Pending Loans</h3>{% for r in pend %}<p><b>{{r.name}}</b> wants <b>K{{r.amount}}</b> - {{r.reason}} <a href="/approve/{{r.id}}"><button class="green">✅ Approve</button></a> <a href="/reject/{{r.id}}"><button class="red">❌ Reject</button></a></p>{% endfor %}{% if not pend %}No pending{% endif %}</div>
 <div class="card"><h3>🗑️ Recycle Bin</h3>{% for m in bin %}<p>{{m.name}} <a href="/restore/{{m.id}}"><button class="green">Restore</button></a> <a href="/forever/{{m.id}}"><button class="red">Forever</button></a></p>{% endfor %}{% if not bin %}Bin empty{% endif %}</div>
 {% endif %}
-<div class="card"><h3>👥 Members</h3>{% for m in members %}<p><b>{{m.name}}</b> - Savings K{{m.savings}} | Loan K{{m.loan}} | Max K{{m.savings*3}} | Login: {{m.user}} / {{m.pass}} {% if is_admin %}<a href="/delete/{{m.id}}"><button class="red">Delete</button></a>{% endif %}</p>{% endfor %}</div>
+<div class="card"><h3>👥 Members</h3>{% for m in members %}<p><b>{{m.name}}</b> - Savings K{{m.savings}} | Loan K{{m.loan}} | Max K{{m.savings*3}} {% if is_admin %}<a href="/delete/{{m.id}}"><button class="red">Delete</button></a>{% endif %}</p>{% endfor %}</div>
 <div class="card"><h3>📜 History</h3>{% if is_admin %}<a href="/clear_history"><button class="gray">🧹 Clear History</button></a>{% endif %}{% for h in hist %}<p>• {{h.text}}</p>{% endfor %}</div>
 {% endif %}</body></html>
 """
