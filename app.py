@@ -80,7 +80,7 @@ def home():
 @app.route("/login", methods=["POST"])
 def login():
     u=request.form["u"].strip().lower(); p=request.form["p"].strip()
-    if u=="admin" and p=="admin123":
+    if u=="admin" and p=="admin123!":
         session["user"]="admin"; session["name"]="ADMIN"; return redirect("/")
     c=db(); m=c.execute("SELECT * FROM members WHERE lower(user)=? OR lower(name)=?",(u,u)).fetchone(); c.close()
     if m and m["pass"]==p:
