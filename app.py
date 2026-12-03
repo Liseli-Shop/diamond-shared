@@ -4,6 +4,19 @@ from datetime import date
 
 st.set_page_config(page_title="Diamond Village Bank", page_icon="💎", layout="wide")
 
+# --- DIAMOND BEAUTY ---
+st.markdown("""
+<style>
+.stApp { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+h1, h2, h3, p, label { color: white !important; }
+div[data-testid="stMetric"] { background: white; padding: 15px; border-radius: 15px; }
+div[data-testid="stMetric"] label, div[data-testid="stMetric"] div { color: #0f2027 !important; }
+.stButton>button { background: linear-gradient(90deg, #00d2ff, #3a7bd5); color: white; border-radius: 20px; border: none; font-weight: bold; padding: 10px 25px; }
+input { border-radius: 10px !important; }
+section[data-testid="stSidebar"] { background: #0f2027 !important; }
+section[data-testid="stSidebar"] * { color: white !important; }
+</style>
+""", unsafe_allow_html=True)
 # --- USERS ---
 USERS = {
     "admin": {"password": "admin123!", "role": "admin", "name": "ADMIN"},
