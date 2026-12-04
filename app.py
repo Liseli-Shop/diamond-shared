@@ -2,6 +2,11 @@ from flask import Flask, request, jsonify
 import os, json, threading
 
 app = Flask(__name__)
+@app.after_request
+def no_cache(resp):
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    return resp
 DATA_FILE = "diamond_shared.json"
 lock = threading.Lock()
 
